@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrink Ray — Small inputs. Big clues.</title>
+<style>
+:root{color-scheme:dark;--bg:#101414;--panel:#191e1d;--line:#343c37;--muted:#a2aca6;--ink:#eff3e9;--green:#c6ef83;--orange:#f4a780}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header,main,footer{max-width:1440px;margin:auto;padding:24px 44px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:750;letter-spacing:-.6px}.logo{color:var(--green);margin-right:12px;font-size:25px}.eyebrow,button,.pill,.label,code,.trace-step,.meta,summary{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px}.header-note{color:var(--muted);font-size:12px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:30px 0 36px}h1{font-size:clamp(36px,5vw,66px);font-weight:550;letter-spacing:-3px;line-height:1.07;margin:15px 0 18px}h1 span{color:var(--green)}.intro{max-width:650px;color:var(--muted);font-size:16px;margin:0}.hero-actions{text-align:right;min-width:180px}button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 13px;border-radius:5px;cursor:pointer;font-size:12px}button:hover{border-color:var(--green);color:var(--green)}button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}button:disabled{opacity:.6;cursor:wait}.primary{background:var(--green);color:#182013;border:0;padding:13px 20px}.primary:hover{background:#dbffab;color:#182013}.meta{font-size:11px;color:var(--muted);margin-top:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:7px;margin-bottom:35px}.stat{padding:19px 24px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-size:25px;font-weight:500;margin-right:10px}.stat span{color:var(--muted);font-size:12px}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.section-heading h2{font-size:16px;font-weight:500;margin:0}.legend{font-size:11px;color:var(--muted)}.legend b{color:var(--green);font-weight:400}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.campaign{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 22px 10px}.card-head h3{font:600 17px ui-monospace,monospace;margin:0}.number{color:#78827b;font-size:12px;margin-right:10px}.pill{font-size:10px;color:var(--orange);border:1px solid #664d3d;border-radius:20px;padding:4px 8px;white-space:nowrap}.property{color:var(--muted);margin:0;padding:0 22px 17px;font-size:13px}.inputs{padding:16px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}.label{font-size:10px;letter-spacing:1px;color:var(--muted);display:block;margin-bottom:9px}.original{display:block;font-size:12px;color:#c5ccc5;overflow-wrap:anywhere;max-height:60px;overflow:auto}.minimal-counterexample{display:block;font-size:23px;color:var(--green);overflow-wrap:anywhere}.size-note{font-size:11px;color:var(--muted);margin-top:6px}.trace-title{display:flex;justify-content:space-between;margin:16px 22px 9px;font-size:10px;letter-spacing:1px;color:var(--muted)}.shrink-trace{list-style:none;margin:0 12px 14px;padding:0;max-height:214px;overflow:auto;scrollbar-color:#526049 transparent}.trace-step{display:grid;grid-template-columns:30px 1fr 90px;gap:8px;padding:7px 10px;border-radius:3px;font-size:11px;border-bottom:1px solid #252e29}.trace-step code{overflow-wrap:anywhere;white-space:pre-wrap}.step-num{color:#778279}.result{text-align:right;color:#909a93}.kept .result{color:var(--green)}.kept{background:#232e22}.card-bottom{padding:13px 22px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.card-bottom .meta{margin:0}details{border-top:1px solid var(--line);padding:12px 22px;color:var(--muted);font-size:12px}summary{cursor:pointer;font-size:11px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}.trial-history{max-height:160px;overflow:auto;padding-left:25px}.explain{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;margin-top:36px;padding:25px 0;border-top:1px solid var(--line)}.explain h3{font-size:13px;font-weight:500}.explain p{color:var(--muted);font-size:12px}footer{color:var(--muted);font-size:11px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}@keyframes arrive{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.animating .trace-step{animation:arrive .3s both;animation-delay:calc(var(--i)*25ms)}@media(max-width:850px){header,main,footer{padding:20px}.grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.hero-actions{text-align:left}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border:0}.stat{padding:14px}.explain{grid-template-columns:1fr;gap:0}.header-note{display:none}}@media(prefers-reduced-motion:reduce){.animating .trace-step{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo">↘</span>shrink ray</div><div class="header-note">PROPERTY-BASED TESTING / AN INTERACTIVE FIELD GUIDE</div><span class="eyebrow">LOCAL EXPERIMENT</span></header>
+<main>
+<section class="hero"><div><div class="eyebrow">LESS INPUT. MORE INSIGHT.</div><h1>Big bug.<br><span>Tiny counterexample.</span></h1><p class="intro">Random inputs find the cracks. Shrinking strips away the noise.<br>Six buggy functions, real tests, and the smallest clues that break them.</p></div><div class="hero-actions"><button class="primary" id="rerun-all">↻ Run all experiments</button><div class="meta">Seeded randomness · 100% in your browser</div></div></section>
+<section class="stats" aria-label="Campaign summary"><div class="stat"><strong id="bug-count">6</strong><span>planted bugs</span></div><div class="stat"><strong id="trial-count">—</strong><span>random trials</span></div><div class="stat"><strong id="check-count">—</strong><span>shrink checks</span></div><div class="stat"><strong id="reduction">—</strong><span>input removed</span></div></section>
+<div class="section-heading"><h2>The experiments <span class="meta">/ 01–06</span></h2><div class="legend"><b>● Still fails → keep</b> &nbsp; ○ Passes → discard</div></div>
+<div class="grid" id="campaign-grid"><p>Preparing six seeded experiments: integer arithmetic, array operations, and string round trips.</p></div>
+<section class="explain"><div><h3>01 / Find the failure</h3><p>Try up to 300 random inputs against a property that should always hold. Stop at the first counterexample.</p></div><div><h3>02 / Remove the noise</h3><p>Bisect integers toward zero or delete chunks of a sequence. Keep a smaller input only if it still fails.</p></div><div><h3>03 / Keep the clue</h3><p>Stop when no candidate is smaller and still failing. “Minimal” is local to these shrink strategies, not a universal proof.</p></div></section>
+</main><footer><span>SHRINK RAY / No libraries. No requests. Just evidence.</span><span>Every result is computed here.</span></footer>
+<script>
+'use strict';
+(()=>{
+const FIXED_SEED=0x51a1b00;
+function mulberry32(seed){return function(){let t=seed+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
+const randInt=(rng,min,max)=>min+Math.floor(rng()*(max-min+1));
+const makeArray=rng=>Array.from({length:randInt(rng,18,34)},()=>randInt(rng,-4,9));
+const makeString=rng=>Array.from({length:randInt(rng,35,60)},()=> 'abcde !  '[randInt(rng,0,8)]).join('');
+function buggyIncrement(n){return n>=17?n:n+1;}
+function buggyAbsolute(n){return n<=-9?n:Math.abs(n);}
+function buggySum(xs){return xs.reduce((a,b)=>a+b,0)+(xs.includes(0)?1:0);}
+function buggySort(xs){return [...new Set(xs)].sort((a,b)=>a-b);}
+function buggyEcho(s){return s.replace(/!/g,'');}
+function buggyRoundTrip(s){return JSON.parse(JSON.stringify(s)).replace(/  /g,' ');}
+const specs=[
+{title:'increment',type:'INTEGER',description:'Adding one should increase an integer by exactly one.',fn:buggyIncrement,propertyFn:n=>buggyIncrement(n)===n+1,generate:r=>randInt(r,80,20000)},
+{title:'absolute',type:'INTEGER',description:'Absolute values should always be non-negative.',fn:buggyAbsolute,propertyFn:n=>buggyAbsolute(n)>=0,generate:r=>randInt(r,-20000,-60)},
+{title:'sum',type:'INTEGER ARRAY',description:'The sum should match a plain left-to-right reduction.',fn:buggySum,propertyFn:xs=>buggySum(xs)===xs.reduce((a,b)=>a+b,0),generate:makeArray},
+{title:'sort',type:'INTEGER ARRAY',description:'Sorting should preserve the number of elements.',fn:buggySort,propertyFn:xs=>buggySort(xs).length===xs.length,generate:makeArray},
+{title:'echo',type:'STRING',description:'Echoing text should return every character unchanged.',fn:buggyEcho,propertyFn:s=>buggyEcho(s)===s,generate:makeString},
+{title:'roundTrip',type:'STRING',description:'Encoding and decoding should preserve the original text.',fn:buggyRoundTrip,propertyFn:s=>buggyRoundTrip(s)===s,generate:makeString}
+];
+const measure=x=>typeof x==='number'?Math.abs(x):x.length;
+const format=x=>JSON.stringify(x);
+const escapeHTML=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function* candidates(value){
+ if(typeof value==='number'){
+  if(value===0)return;
+  yield 0;
+  for(let delta=Math.floor(Math.abs(value)/2);delta>=1;delta=Math.floor(delta/2))yield value-Math.sign(value)*delta;
+ }else{
+  for(let width=value.length;width>=1;width=Math.floor(width/2)){
+   for(let start=0;start+width<=value.length;start++)yield typeof value==='string'?value.slice(0,start)+value.slice(start+width):value.slice(0,start).concat(value.slice(start+width));
+  }
+ }
+}
+function execute(spec,seed){
+ const rng=mulberry32(seed),trials=[],trace=[];let original;
+ for(let i=0;i<300;i++){const input=spec.generate(rng),passed=spec.propertyFn(input);trials.push({input,passed});if(!passed){original=input;break;}}
+ if(original===undefined)throw new Error('No failure found in 300 trials for '+spec.title);
+ let current=original;trace.push({input:current,kept:true,initial:true});
+ while(true){let reduced=false;for(const input of candidates(current)){const kept=!spec.propertyFn(input);trace.push({input,kept});if(kept){current=input;reduced=true;break;}}if(!reduced)break;}
+ return {...spec,seed,trials,trace,original,counterexample:current,originalSize:measure(original),minimalSize:measure(current)};
+}
+window.campaigns=specs.map((spec,i)=>execute(spec,(FIXED_SEED+i*997)>>>0));
+function cardMarkup(c,i){return `<div class="card-head"><h3><span class="number">0${i+1}</span>${c.title}<span style="color:#78827b">()</span></h3><span class="pill">FAILURE ISOLATED</span></div><p class="property">${c.description}</p><div class="inputs"><div><span class="label">ORIGINAL FAILURE</span><code class="original">${escapeHTML(format(c.original))}</code><div class="size-note">${c.originalSize} ${c.type==='INTEGER'?'magnitude':c.type==='STRING'?'characters':'elements'}</div></div><div><span class="label">MINIMAL COUNTEREXAMPLE</span><code class="minimal-counterexample">${escapeHTML(format(c.counterexample))}</code><div class="size-note">${c.originalSize} → ${c.minimalSize} · ${Math.round((1-c.minimalSize/c.originalSize)*100)}% smaller</div></div></div><div class="trace-title"><span>THE SHRINK TRACE</span><span>${c.trace.length-1} CHECKS ↓</span></div><ol class="shrink-trace">${c.trace.map((step,j)=>`<li class="trace-step ${step.kept?'kept':''}" style="--i:${Math.min(j,24)}"><span class="step-num">${String(j).padStart(2,'0')}</span><code>${escapeHTML(format(step.input))}</code><span class="result">${step.initial?'↳ original':step.kept?'● keep':'○ discard'}</span></li>`).join('')}</ol><div class="card-bottom"><span class="meta">${c.type} · seed ${c.seed}</span><button class="rerun-btn" aria-label="Run ${c.title} again">↻ Run again</button></div><details><summary>Inspect function & ${c.trials.length} random trial${c.trials.length===1?'':'s'}</summary><pre>${escapeHTML(c.fn.toString())}\n\nProperty: ${escapeHTML(c.propertyFn.toString())}</pre><ol class="trial-history">${c.trials.map(t=>`<li><code>${escapeHTML(format(t.input))}</code> — ${t.passed?'passes':'fails'}</li>`).join('')}</ol></details>`;}
+const grid=document.getElementById('campaign-grid');grid.innerHTML='';
+window.campaigns.forEach((c,i)=>{const el=document.createElement('article');el.className='campaign';el.id='campaign-'+i;grid.appendChild(el);renderCard(i,false);});
+function renderCard(i,animate){const c=window.campaigns[i],el=document.getElementById('campaign-'+i);el.setAttribute('original-size',c.originalSize);el.setAttribute('minimal-size',c.minimalSize);el.setAttribute('data-original-size',c.originalSize);el.setAttribute('data-minimal-size',c.minimalSize);el.className='campaign'+(animate?' animating':'');el.innerHTML=cardMarkup(c,i);el.querySelector('.rerun-btn').addEventListener('click',()=>rerun(i));}
+let runSerial=0;
+function rerun(i){const seed=(Date.now()+ ++runSerial*997+i*7919)>>>0;window.campaigns[i]=execute(specs[i],seed);renderCard(i,true);updateSummary();}
+function updateSummary(){const all=window.campaigns;document.getElementById('trial-count').textContent=all.reduce((n,c)=>n+c.trials.length,0);document.getElementById('check-count').textContent=all.reduce((n,c)=>n+c.trace.length-1,0);document.getElementById('reduction').textContent=(100*(1-all.reduce((n,c)=>n+c.minimalSize,0)/all.reduce((n,c)=>n+c.originalSize,0))).toFixed(1)+'%';}
+document.getElementById('rerun-all').addEventListener('click',()=>specs.forEach((_,i)=>rerun(i)));updateSummary();
+})();
+</script>
+</body>
+</html>
